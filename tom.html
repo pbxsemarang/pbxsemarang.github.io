@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EA License Key Generator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: 600;
+        }
+        input[type="number"], input[type="date"], input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 6px;
+            display: none;
+        }
+        .result-box.show {
+            display: block;
+        }
+        .code-output {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 18px;
+            font-weight: bold;
+            color: #d63384;
+            background: #fff;
+            padding: 8px;
+            border: 1px dashed #bbb;
+            border-radius: 4px;
+            text-align: center;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🔑 EA Key Generator</h2>
+    
+    <div class="form-group">
+        <label for="accountNum">Nomor Akun MT5:</label>
+        <input type="number" id="accountNum" placeholder="Contoh: 87654321" required>
+    </div>
+    
+    <div class="form-group">
+        <label for="expiryDate">Masa Berlaku:</label>
+        <input type="date" id="expiryDate" required>
+    </div>
+    
+    <button onclick="generateKey()">Hasilkan Kode Aktivasi</button>
+    
+    <div id="resultBox" class="result-box">
+        <label>Kode Aktivasi Klien:</label>
+        <div id="keyCode" class="code-output"></div>
+        <p style="font-size: 12px; color: #666; margin-top: 10px; text-align: center;">
+            *Salin kode di atas dan berikan ke klien bersama dengan tanggal yang Anda pilih.
+        </p>
+    </div>
+</div>
+
+<script>
+    // --- Kunci Rahasia Developer (Harus SAMA dengan yang ada di MQL5 EA Anda) ---
+    const KUNCI_RAHASIA = 54321;
+
+    function generateKey() {
+        const accountInput = document.getElementById('accountNum').value;
+        const dateInput = document.getElementById('expiryDate').value;
+        
+        if (!accountInput || !dateInput) {
+            alert("Silakan isi nomor akun dan tanggal kedaluwarsa!");
+            return;
+        }
+        
+        // 1. Ubah format tanggal YYYY-MM-DD menjadi YYYYMMDD secara teks
+        const formattedDate = dateInput.replace(/-/g, ""); 
+        
+        // 2. Konversi ke tipe Number (BigInt digunakan untuk menghindari batasan presisi angka besar JavaScript)
+        const akun = BigInt(accountInput);
+        const tanggal = BigInt(formattedDate);
+        const kunci = BigInt(KUNCI_RAHASIA);
+        
+        // 3. Hitung Menggunakan Rumus Checksum Matematika: (Akun + Tanggal) * Kunci Rahasia
+        const hasilKalkulasi = (akun + tanggal) * kunci;
+        
+        // 4. Tampilkan Hasil Ke Layar
+        document.getElementById('keyCode').innerText = hasilKalkulasi.toString();
+        document.getElementById('resultBox').classList.add('show');
+    }
+</script>
+
+</body>
+</html>
